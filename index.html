@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUHLA Equipment · ملف المعدات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;background:#EEF1F6;color:#26324A}
+a{color:#1B2A4A;text-decoration:none}
+button,select,input,textarea{font-family:inherit}
+#app{display:flex;min-height:100vh}
+#side{width:256px;flex:0 0 256px;background:#1B2A4A;padding:16px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.logo{width:40px;height:40px;border-radius:10px;border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:0 0 40px}
+.sh{color:#6F82A6;font-size:11px;letter-spacing:.06em;padding:14px 12px 4px;text-transform:uppercase}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:#C9D3E6;font-size:14px;white-space:nowrap;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+.nv:hover{background:#26375C;color:#fff}.nv.on{background:#2F4572;color:#fff}
+.nv .ar{display:block;font-size:11px;color:#8FA0C0}
+.cnt{margin-left:auto;font-size:12px;background:#33466E;color:#fff;border-radius:10px;padding:1px 8px}
+#main{flex:1;min-width:0;padding:20px 26px;display:flex;flex-direction:column;gap:16px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.hd h1{margin:0;font-size:22px;color:#1B2A4A}
+.sub{font-size:13px;color:#5B657C;white-space:nowrap}
+.srch{flex:0 1 340px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #D5DCE8;border-radius:10px;padding:0 12px;height:44px}
+.srch input{border:0;outline:0;font-size:14px;flex:1;background:transparent}
+.sync{display:flex;align-items:center;gap:8px;background:#E3F4E8;color:#1E6B34;border-radius:10px;padding:0 12px;height:44px;font-size:13px;white-space:nowrap;border:0;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;background:#2E9E52}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.av{width:36px;height:36px;border-radius:50%;background:#1B2A4A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.card{background:#fff;border:1px solid #DCE2EC;border-radius:12px}
+.ct{padding:14px 16px 8px;font-size:14px;font-weight:600;color:#1B2A4A;white-space:nowrap}.ct span{font-weight:400;color:#8A93A6;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;border:1px solid #DCE2EC;background:#fff;border-radius:12px}
+.kpi:hover{border-color:#1B2A4A}
+.kn{font-size:30px;font-weight:600;color:#1B2A4A}
+.chip{font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.r{background:#FDECEC;color:#8E1F1F}.o{background:#FFF3E0;color:#8A4A00}.g{background:#E3F4E8;color:#1E6B34}.n{background:#EEF1F6;color:#46506A}.y{background:#FFF5D6;color:#6B4A10}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tile{height:62px;border-radius:10px;border:2px solid transparent;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tile small{display:block;font-size:11px;font-weight:400;margin-top:2px}
+.tile.sel{border-color:#1B2A4A}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar select,.bar input{height:40px;border:1px solid #C8D1E0;border-radius:8px;padding:0 10px;font-size:13px;background:#fff}
+.bar .srch input{border:0;height:auto;padding:0}
+.btn{height:40px;border-radius:8px;border:1px solid #C8D1E0;background:#fff;padding:0 14px;font-size:13px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:#26324A}
+.btn.p{background:#1B2A4A;color:#fff;border-color:#1B2A4A}
+.btn:disabled{opacity:.5;cursor:default}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{background:#F5F7FB;color:#5B657C;font-size:12px;text-align:left;font-weight:600}
+th,td{padding:9px 12px;border-bottom:1px solid #E3E8F1;font-size:13px;white-space:nowrap}
+td.wrap{white-space:normal;min-width:220px}
+tr:hover td{background:#F8FAFD}
+.code{font-weight:600;color:#1B2A4A;cursor:pointer;background:none;border:0;padding:0;font-size:13px}
+.code:hover{text-decoration:underline}
+td select{height:32px;border:1px solid #C8D1E0;border-radius:8px;font-size:12px}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 16px 14px}
+.chain div{background:#F1F4F9;border-radius:10px;padding:10px 12px;font-size:13px}
+.two{display:flex;flex-wrap:wrap;gap:14px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(1000px,96vw);background:#F5F7FB;box-shadow:-8px 0 24px rgba(0,0,0,.18);display:none;flex-direction:column;z-index:20}
+#drawer.on{display:flex}
+#dh{background:#1B2A4A;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px}
+#dh b{font-size:18px}
+#dh .dd{flex:1;color:#C9D3E6;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dh a,#dh button{color:#fff;border:1px solid #5A6C92;background:none;border-radius:8px;height:34px;padding:0 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
+#dtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 16px 0}
+.dtab{height:48px;border-radius:10px;border:1px solid #DCE2EC;background:#fff;font-size:13px;font-weight:600;color:#26324A;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.dtab small{display:block;font-size:11px;font-weight:400;color:#8A93A6}
+.dtab.on{background:#1B2A4A;color:#fff;border-color:#1B2A4A}.dtab.on small{color:#C9D3E6}
+#db{flex:1;overflow-y:auto;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.kv div{padding:9px 16px;border-bottom:1px solid #EEF1F6;font-size:13px;display:flex;gap:10px;white-space:nowrap;overflow:hidden}
+.kv b{color:#5B657C;font-weight:600;min-width:130px}
+.prog{height:10px;border-radius:6px;background:#E3E8F1;overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:#2E9E52}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 16px}
+.fm label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5B657C;font-weight:600}
+.fm input,.fm select,.fm textarea{height:40px;border:1px solid #C8D1E0;border-radius:8px;padding:0 10px;font-size:13px;background:#fff;color:#26324A;font-weight:400}
+.fm input:disabled,.fm select:disabled{background:#F1F4F9;color:#8A93A6}
+.fm .ch{border-color:#1B2A4A;background:#FFFBEA}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 16px 16px}
+.row select,.row input{height:40px;border:1px solid #C8D1E0;border-radius:8px;padding:0 10px;font-size:13px;background:#fff}
+.msg{padding:10px 16px;font-size:13px;border-radius:8px;margin:0 16px 14px}
+.msg.ok{background:#E3F4E8;color:#1E6B34}.msg.err{background:#FDECEC;color:#8E1F1F}
+#shade{position:fixed;inset:0;background:rgba(15,26,48,.35);display:none;z-index:19}#shade.on{display:block}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B2A4A;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:30;max-width:90vw}
+#toast.err{background:#8E1F1F}
+.empty{padding:30px;text-align:center;color:#5B657C;font-size:14px}
+.ld{padding:40px;text-align:center;color:#5B657C}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 14px;font-size:13px;color:#5B657C}
+.rep td{white-space:pre-wrap;vertical-align:top;min-width:90px}
+.rep tr.t td{background:#1B2A4A;color:#fff;font-weight:600}
+.qbar{display:flex;align-items:center;gap:10px}
+@media (max-width:900px){#app{flex-direction:column}#side{width:auto;flex:none;height:auto;position:static;flex-direction:row;overflow-x:auto}.sh,.brand .bt{display:none}.nv .ar{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.chain{grid-template-columns:1fr}#main{padding:14px}.kv,.fm{grid-template-columns:1fr}#dtabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side"><div class="brand"><div class="logo">M</div><div class="bt"><div style="color:#fff;font-weight:600;font-size:15px">MUHLA Equipment</div><div style="color:#8FA0C0;font-size:11px">ملف المعدات</div></div></div><div id="nav"></div></aside>
+<main id="main"><div class="ld">Loading… · جاري التحميل</div></main>
+</div>
+<div id="shade" onclick="closeCard()"></div>
+<div id="drawer"><div id="dh"><b id="dcode"></b><span class="dd" id="ddesc"></span><a id="dfull" target="_blank" href="#">Full page · الصفحة الكاملة</a><button onclick="closeCard()">Close · إغلاق</button></div><div id="dtabs"></div><div id="db"></div></div>
+<div id="toast"></div>
+<script>
+var URL0 = 'https://script.google.com/macros/s/AKfycbyZG7xFHNz9vVR4MhaF2qx8ez8V2SLASsYvQPkKFZbQDT-O490CuPu8hIJfouCKO_iS/exec', API = 'https://script.google.com/macros/s/AKfycbyZG7xFHNz9vVR4MhaF2qx8ez8V2SLASsYvQPkKFZbQDT-O490CuPu8hIJfouCKO_iS/exec', BOOT = null, VIEW = 'home', DATA = {}, F = { tile: 'all', loc: '', q: '' }, MP = 0, OPEN = '', CARD = null, CT = 'ov', REPS = [];
+var IC = { home:'M3 11l9-7 9 7v9H5v-9', tbl:'M4 5h16v14H4zM4 10h16M10 5v14', swap:'M4 8h14l-3-3M20 16H6l3 3', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6', card:'M4 4h16v16H4zM8 9h8M8 13h5', shield:'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z', file:'M6 3h8l4 4v14H6zM14 3v4h4', pin:'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11a2 2 0 1 0 0-4', id:'M3 6h18v12H3zM7 10h4M7 14h6', key:'M8 14a4 4 0 1 1 3-6h9v3h-3v3h-3v-3h-3', edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4', team:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-5', open:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', task:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', rep:'M5 20V10M12 20V4M19 20v-7', db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3', up:'M12 16V4M6 10l6-6 6 6M4 20h16', hist:'M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5' };
+function svg(p, c) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="' + (c || 'currentColor') + '" stroke-width="1.8" aria-hidden="true"><path d="' + p + '"></path></svg>'; }
+function E(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function J(x) { return E(String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'")); }
+function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+function AUTH() { var k = '', t = ''; try { k = localStorage.getItem('muhlaOwnerK') || ''; t = localStorage.getItem('muhlaEmpT') || ''; } catch (e) {} if (ss('muhlaAs') === 'emp') k = ''; return { k: k, t: t }; }
+function toast(m, err) { var t = document.getElementById('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.display = 'none'; }, err ? 7000 : 2600); }
+function call(fn, args, ok, fail) { var bad = function (e) { toast(String(e && e.message || e), true); if (fail) fail(e); };
+  if (window.google && google.script && google.script.run) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad); return r[fn].apply(r, args); }
+  fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) }).then(function (x) { return x.json(); }).then(function (j) { if (j && j.ok) ok(j.r); else bad((j && j.e) || 'Error'); }).catch(function (e) { bad('Connection problem — try again · مشكلة اتصال، جرّب تاني'); }); }
+function P(id) { return (BOOT && BOOT.procs || []).filter(function (x) { return x.id === id; })[0]; }
+function dueCls(d) { return /^🔴/.test(d) ? 'r' : /^🟠/.test(d) ? 'o' : /^⚪/.test(d) ? 'n' : 'g'; }
+function bi(en, ar) { return E(en) + '<small>' + E(ar) + '</small>'; }
+
+function start() {
+  var go = function (p) { p = p || {};
+    try { if (p.k) { localStorage.setItem('muhlaOwnerK', p.k); ss('muhlaAs', 'own'); } if (p.emp) { localStorage.setItem('muhlaEmpT', p.emp); ss('muhlaAs', 'emp'); } } catch (e) {}
+    if (p.v) VIEW = p.v; boot(); if (p.code) openCard(String(p.code).toUpperCase()); };
+  if (window.google && google.script && google.script.url) return google.script.url.getLocation(function (loc) { go(loc && loc.parameter); });
+  var p = {}; new URLSearchParams(location.search).forEach(function (v, k) { p[k] = v; }); if (p.k || p.emp) try { history.replaceState(null, '', location.pathname); } catch (e) {} go(p);
+}
+function boot(quiet) {
+  call('appBoot', [AUTH()], function (b) { BOOT = b; if (b.who.own && !REPS.length) call('appReports', [AUTH()], function (r) { REPS = r || []; nav(); }); nav(); if (!quiet) show(VIEW); else refreshQuiet(); }, function () { document.getElementById('main').innerHTML = '<div class="card empty">Open your personal link · افتح اللينك الخاص بيك<br><br>Ask Mohamed for it · اطلبه من محمد</div>'; });
+}
+function nav() {
+  var b = BOOT, h = [], it = function (id, en, ar, ic, cnt) { h.push('<button class="nv' + (VIEW === id ? ' on' : '') + '" onclick="show(\'' + id + '\')">' + svg(IC[ic] || IC.task) + '<span>' + E(en) + '<span class="ar">' + E(ar) + '</span></span>' + (cnt !== '' && cnt != null ? '<span class="cnt">' + E(cnt) + '</span>' : '') + '</button>'); };
+  h.push('<div class="sh">Overview</div>');
+  if (b.who.own) { it('home', 'Home', 'الرئيسية', 'home', ''); it('master', 'MASTER', 'الماستر', 'tbl', b.master != null ? Number(b.master).toLocaleString('en-US') : ''); }
+  else it('home', 'My tasks', 'مهامي', 'task', '');
+  h.push('<div class="sh">Processes</div>');
+  b.procs.forEach(function (p) { it(p.id, p.en, p.ar, p.ic, p.k && p.k.all != null ? p.k.all : ''); });
+  if (b.who.own && REPS.length) { h.push('<div class="sh">Reports</div>'); REPS.forEach(function (r) { it('rep:' + r.id, r.en, r.ar, 'rep', ''); }); }
+  h.push('<div class="sh">Tools</div>');
+  h.push('<a class="nv" target="_blank" href="' + E(URL0 + '?bulk=') + '">' + svg(IC.edit) + '<span>Bulk edit<span class="ar">التعديل الجماعي</span></span></a>');
+  if (b.who.own) { it('erp', 'ERP data', 'داتا الـ ERP', 'db', ''); it('team', 'Team & links', 'الفريق واللينكات', 'team', b.team ? b.team.length : ''); }
+  document.getElementById('nav').innerHTML = h.join('');
+}
+function head(t, ar, extra) {
+  var w = BOOT.who, ini = (w.name || '?').split(' ').map(function (x) { return x.charAt(0); }).join('').slice(0, 2);
+  var ap = String(ar).split(' · '); return '<header class="hd"><div style="flex:1 1 260px"><h1>' + E(t) + '</h1><div class="sub"><span dir="rtl">' + E(ap[0]) + '</span>' + (ap.length > 1 ? '<span dir="ltr" style="margin-left:8px;color:#8A93A6">' + E(ap.slice(1).join(' · ')) + '</span>' : '') + '</div></div>' + (extra || '') +
+    '<button class="sync" onclick="boot()" title="Refresh · تحديث"><span class="dot"></span>Synced with MASTER · ' + E(BOOT.at) + '</button>' +
+    '<div class="me"><div class="av">' + E(ini) + '</div><div>' + E(String(w.name).split(' · ')[0]) + '<div class="sub" style="font-size:11px">' + (w.own ? 'Owner · المالك' : 'Employee · موظف') + '</div></div></div></header>';
+}
+function search(ph, fn) { return '<label class="srch">' + svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5', '#6B768C') + '<input id="q" placeholder="' + E(ph) + '" value="' + E(F.q) + '" oninput="' + fn + '" onkeydown="if(event.key===\'Enter\')' + fn.replace('(', '(1,') + '"></label>'; }
+function show(v) { VIEW = v; F = { tile: 'all', loc: '', q: '' }; MP = 0; nav(); var m = document.getElementById('main');
+  if (v === 'home') return BOOT.who.own ? home() : myTasks();
+  if (v === 'master') { m.innerHTML = head('MASTER', 'الماستر — كل المعدات') + '<div class="card ld">Loading MASTER… · جاري تحميل الماستر</div>'; return call('appMaster', [AUTH()], function (d) { DATA.master = d; master(); }); }
+  if (v === 'team') return team();
+  if (v === 'erp') return erp();
+  if (v.indexOf('rep:') === 0) return report(v.slice(4));
+  var p = P(v); if (!p) return show('home');
+  m.innerHTML = head(p.en, p.ar) + '<div class="card ld">Loading… · جاري التحميل</div>';
+  call('appSheet', [v, AUTH()], function (d) { DATA[v] = d; proc(); });
+}
+function home() {
+  var b = BOOT, h = [head('Home', 'الرئيسية · ' + (b.priAt || ''), search('Code → open card · اكتب الكود واضغط Enter', 'goCode()'))];
+  h.push('<section class="kpis">');
+  ['mc', 'mvpi', 'ist', 'saso'].forEach(function (id) { var p = P(id); if (!p) return; var k = p.k || {};
+    h.push('<button class="kpi" onclick="show(\'' + id + '\')"><div class="sub" style="font-weight:600;color:#26324A">' + E(p.en) + '<span style="display:block;font-size:11px;font-weight:400;color:#8A93A6">' + E(p.ar) + '</span></div><div class="kn">' + E(k.all) + '</div><div>' + (k.od ? '<span class="chip r">' + k.od + ' overdue</span> ' : '') + (k.ds ? '<span class="chip o">' + k.ds + ' due soon</span> ' : '') + '<span class="chip y">' + E(k.ns) + ' no status</span></div></button>'); });
+  h.push('</section>');
+  if (b.chain && b.chain.length) { h.push('<section class="card"><div class="ct">Action chain <span>· سلسلة الإجراءات</span></div><div class="chain">'); b.chain.forEach(function (c) { h.push('<div><b>' + E(c[0]) + ' · ' + E(c[1]) + '</b><div class="sub" style="white-space:normal;margin-top:4px">' + E(c[2]) + '</div></div>'); }); h.push('</div></section>'); }
+  h.push('<section class="two"><div class="card" style="flex:3 1 560px;min-width:0"><div class="ct">Today\'s priorities <span>· أولويات اليوم</span></div><div class="tw"><table><thead><tr><th>Action</th><th>Codes</th><th>Reason</th><th>Site — contact</th></tr></thead><tbody>');
+  (b.pri || []).forEach(function (r) { h.push('<tr><td>' + E(r[1]) + '</td><td class="wrap">' + codesH(r[0]) + '</td><td class="wrap">' + E(r[2]) + '</td><td>' + E(r[3]) + '</td></tr>'); });
+  h.push('</tbody></table></div></div><div style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px"><div class="card"><div class="ct">Data checks <span>· جودة البيانات</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 14px"><div class="chip r" style="padding:10px;font-size:13px"><b style="font-size:22px;display:block">' + E((b.dq || [])[0]) + '</b>Must fix</div><div class="chip o" style="padding:10px;font-size:13px"><b style="font-size:22px;display:block">' + E((b.dq || [])[2]) + '</b>To review</div></div><div class="sub" style="padding:0 16px 14px">' + E(b.dqAt || '') + '</div></div>');
+  h.push('<div class="card"><div class="ct">Processes <span>· العمليات</span></div><div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:6px">'); b.procs.forEach(function (p) { h.push('<button class="btn" style="justify-content:space-between" onclick="show(\'' + p.id + '\')">' + E(p.en) + '<span class="chip n">' + E(p.k.all) + '</span></button>'); }); h.push('</div></div></div></section>');
+  document.getElementById('main').innerHTML = h.join('');
+}
+function codesH(s) { return String(s || '').split(/\s*[·,،]\s*/).filter(String).map(function (c) { return /^[A-Za-z]{1,5}[-\/]?\d/.test(c) ? '<button class="code" onclick="openCard(\'' + J(c) + '\')">' + E(c) + '</button>' : E(c); }).join(' · '); }
+function goCode(enter) { var q = (document.getElementById('q') || {}).value || ''; F.q = q; if (enter && q.trim()) openCard(q.trim().toUpperCase()); }
+function myTasks() {
+  var b = BOOT, m = document.getElementById('main'), tot = { all: 0, od: 0, ds: 0, nd: 0, dn: 0 };
+  b.procs.forEach(function (p) { ['all', 'od', 'ds', 'nd', 'dn'].forEach(function (k) { tot[k] += Number(p.k[k] || 0); }); });
+  var h = [head('My tasks', 'مهامي — ' + b.procs.length + ' processes', search('Search my tasks · ابحث في مهامي', 'myFilter()'))];
+  h.push('<div class="tiles" style="grid-template-columns:repeat(5,minmax(0,1fr))">' + tileH('all', 'Total: ' + tot.all, 'الإجمالي', '#2B2B2B', '#fff') + tileH('od', 'Overdue: ' + tot.od, 'متأخر', '#FFCDD2', '#8E1F1F') + tileH('ds', 'Due soon: ' + tot.ds, 'قرب ميعاده', '#FFE0B2', '#8A4A00') + tileH('nd', 'No date: ' + tot.nd, 'من غير تاريخ', '#E3E8EE', '#37474F') + tileH('dn', 'Done: ' + tot.dn, 'خلصت', '#D3ECD5', '#1E5E25') + '</div><div id="mt"></div>');
+  m.innerHTML = h.join(''); var left = b.procs.length; if (!left) { document.getElementById('mt').innerHTML = '<div class="card empty">No processes assigned yet · لسه مفيش عمليات متعينة لك</div>'; return; }
+  b.procs.forEach(function (p) { call('appSheet', [p.id, AUTH()], function (d) { DATA[p.id] = d; if (--left === 0) myRender(); }); });
+}
+function myFilter(enter) { F.q = (document.getElementById('q') || {}).value || ''; myRender(); }
+function myRender() { var h = [], q = F.q.toLowerCase();
+  BOOT.procs.forEach(function (p) { var d = DATA[p.id]; if (!d) return; var rows = d.rows.filter(function (r) { return fit(r, q); });
+    h.push('<div class="card" style="margin-top:14px"><div class="ct">' + E(p.en) + ' <span>· ' + E(p.ar) + ' · ' + rows.length + '</span> <button class="btn" style="height:30px;float:right" onclick="show(\'' + p.id + '\')">Full list · القايمة كاملة</button></div>' + (rows.length ? '<div class="tw"><table><thead><tr><th>Code</th><th>Location</th><th>Site contact</th>' + (d.stageH ? '<th>' + E(d.stageH) + '</th>' : '') + '<th>Due</th><th>Status</th><th></th></tr></thead><tbody>' + rows.slice(0, 60).map(function (r) { return '<tr><td><button class="code" onclick="openCard(\'' + J(r.code) + '\')">' + E(r.code) + '</button></td><td>' + E(r.loc) + '</td><td>' + E(r.site) + '</td>' + (d.stageH ? '<td>' + E(r.stage) + '</td>' : '') + '<td><span class="chip ' + dueCls(r.due) + '">' + E(r.due || '—') + '</span></td><td>' + stSel(d, r) + '</td><td><button class="btn p" style="height:32px" onclick="openCard(\'' + J(r.code) + '\')">Open</button></td></tr>'; }).join('') + '</tbody></table></div>' + (rows.length > 60 ? '<div class="pg">Showing 60 of ' + rows.length + ' — open the full list · اعرض القايمة كاملة</div>' : '') : '<div class="empty">Nothing here ✓ · مفيش حاجة</div>') + '</div>'); });
+  document.getElementById('mt').innerHTML = h.join('');
+}
+function fit(r, q) { if (F.tile === 'od' && !/^🔴/.test(r.due)) return false; if (F.tile === 'ds' && !/^🟠/.test(r.due)) return false; if (F.tile === 'nd' && !/^⚪/.test(r.due)) return false; if (F.tile === 'ns' && String(r.st).trim()) return false; if (F.tile === 'dn' && r.st !== 'Done') return false; if (F.loc && r.loc !== F.loc) return false;
+  return !q || [r.code, r.plate, r.desc, r.loc, r.site, r.stage, r.note].join(' ').toLowerCase().indexOf(q) > -1; }
+function tileH(id, t, ar, bg, fg) { return '<button class="tile' + (F.tile === id ? ' sel' : '') + '" style="background:' + bg + ';color:' + fg + '" onclick="F.tile=\'' + id + '\';(VIEW===\'home\'?myRender:proc)();markTiles(\'' + id + '\')">' + E(t) + '<small>' + E(ar) + '</small></button>'; }
+function markTiles(id) { var ts = document.querySelectorAll('.tile'); for (var i = 0; i < ts.length; i++) ts[i].classList.toggle('sel', (ts[i].getAttribute('onclick') || '').indexOf("'" + id + "'") > -1); }
+function stSel(d, r) { if (!d.edit) return E(r.st || '—'); return '<select aria-label="Status" onchange="setSt(\'' + d.id + '\',\'' + J(r.key) + '\',this)"><option value="">No status</option>' + d.statuses.map(function (s) { return '<option' + (r.st === s ? ' selected' : '') + (s === 'Done' && !d.canDone ? ' disabled' : '') + '>' + E(s) + '</option>'; }).join('') + '</select>'; }
+function setSt(id, key, el) { var st = el.value; if (!st) return; el.disabled = true; call('appSave', [{ id: id, key: key, act: 'status', st: st }, AUTH()], function () { el.disabled = false; toast('Saved · اتحفظ — MASTER, sheet and Task Log'); var d = DATA[id]; if (d) d.rows.forEach(function (r) { if (r.key === key) r.st = st; }); if (OPEN) loadCard(OPEN, true); boot(true); }, function () { el.disabled = false; }); }
+function addNote(id, key) { var t = prompt('Note · ملاحظة'); if (!t || !t.trim()) return; call('appSave', [{ id: id, key: key, act: 'note', note: t }, AUTH()], function () { toast('Note saved · الملاحظة اتحفظت'); if (OPEN) loadCard(OPEN, true); else show(VIEW); }); }
+function proc() { var d = DATA[VIEW]; if (!d) return; var k = d.k, rows = d.rows.filter(function (r) { return fit(r, F.q.toLowerCase()); });
+  var locs = []; d.rows.forEach(function (r) { if (r.loc && locs.indexOf(r.loc) < 0) locs.push(r.loc); }); locs.sort();
+  var h = [head(d.en, d.ar + ' · ' + d.sheet + ' · ' + d.rows.length + ' tasks')];
+  h.push('<div class="tiles">' + tileH('all', 'Total: ' + k.all, 'الإجمالي', '#2B2B2B', '#fff') + tileH('od', 'Overdue: ' + k.od, 'متأخر', '#FFCDD2', '#8E1F1F') + tileH('ds', 'Due soon: ' + k.ds, 'قرب ميعاده', '#FFE0B2', '#8A4A00') + tileH('nd', 'No date: ' + k.nd, 'من غير تاريخ', '#E3E8EE', '#37474F') + tileH('ns', 'No status: ' + k.ns, 'من غير حالة', '#FFF5D6', '#6B4A10') + tileH('dn', 'Done: ' + k.dn, 'خلصت', '#D3ECD5', '#1E5E25') + '</div>');
+  h.push('<div class="bar">' + search('Search code, plate, site · ابحث', 'procQ()') + '<select aria-label="Location" onchange="F.loc=this.value;proc()"><option value="">All locations · كل المواقع</option>' + locs.map(function (l) { return '<option' + (F.loc === l ? ' selected' : '') + '>' + E(l) + '</option>'; }).join('') + '</select><span class="sub">' + rows.length + ' shown · ظاهر</span><span style="flex:1"></span>' + (d.edit || d.id === 'mc' ? '<a class="btn" target="_blank" href="' + E(URL0 + (d.id === 'mc' ? '?mc=bulk' : '?bulk=' + d.id)) + '">' + svg(IC.edit) + 'Bulk edit · جماعي</a>' : '') + '</div>');
+  h.push('<div class="card tw"><table><thead><tr><th>Code</th><th>Equipment</th><th>Location</th><th>Site contact</th>' + (d.stageH ? '<th>' + E(d.stageH) + '</th>' : '') + '<th>Docs</th><th>Due</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody>');
+  rows.forEach(function (r) { h.push('<tr><td><button class="code" onclick="openCard(\'' + J(r.code) + '\')">' + E(r.code) + '</button></td><td>' + E(r.desc || r.plate) + (r.desc && r.plate ? ' · ' + E(r.plate) : '') + '</td><td>' + E(r.loc) + '</td><td>' + E(r.site) + '</td>' + (d.stageH ? '<td>' + E(r.stage) + '</td>' : '') + '<td>' + E(r.docs) + '</td><td>' + (r.due ? '<span class="chip ' + dueCls(r.due) + '">' + E(r.due) + '</span>' : '—') + '</td><td>' + stSel(d, r) + '</td><td class="wrap">' + E(r.note) + (d.edit ? ' <button class="btn" style="height:28px;padding:0 8px" onclick="addNote(\'' + d.id + '\',\'' + J(r.key) + '\')">+ Note</button>' : '') + '</td><td><button class="btn p" style="height:32px" onclick="openCard(\'' + J(r.code) + '\')">Open</button></td></tr>'); });
+  if (!rows.length) h.push('<tr><td colspan="10" class="empty">Nothing here ✓ · مفيش حاجة</td></tr>');
+  h.push('</tbody></table></div>'); var q = F.q; document.getElementById('main').innerHTML = h.join(''); focusQ(q);
+}
+function focusQ(q) { var i = document.getElementById('q'); if (i && q) { i.focus(); i.setSelectionRange(q.length, q.length); } }
+function procQ() { F.q = document.getElementById('q').value; clearTimeout(procQ.h); procQ.h = setTimeout(proc, 250); }
+function master() { var d = DATA.master; if (!d) return; var q = F.q.toLowerCase(), li = d.cols.indexOf('LOCATION');
+  var rows = d.rows.filter(function (r) { return (!F.loc || r[li] === F.loc) && (!q || r.join(' ').toLowerCase().indexOf(q) > -1); }), per = 100, pages = Math.max(1, Math.ceil(rows.length / per)); if (MP >= pages) MP = pages - 1;
+  var locs = []; d.rows.forEach(function (r) { if (r[li] && locs.indexOf(r[li]) < 0) locs.push(r[li]); }); locs.sort();
+  var h = [head('MASTER', 'الماستر — ' + d.rows.length.toLocaleString('en-US') + ' items')];
+  h.push('<div class="bar">' + search('Search anything · ابحث في الماستر', 'masterQ()') + '<select aria-label="Location" onchange="F.loc=this.value;MP=0;master()"><option value="">All locations · كل المواقع</option>' + locs.map(function (l) { return '<option' + (F.loc === l ? ' selected' : '') + '>' + E(l) + '</option>'; }).join('') + '</select><span class="sub">' + rows.length.toLocaleString('en-US') + ' found · نتيجة</span></div>');
+  h.push('<div class="card"><div class="tw"><table><thead><tr>' + d.cols.map(function (c) { return '<th>' + E(c) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>');
+  rows.slice(MP * per, MP * per + per).forEach(function (r) { h.push('<tr>' + r.map(function (x, j) { return j === 0 ? '<td><button class="code" onclick="openCard(\'' + J(x) + '\')">' + E(x) + '</button></td>' : '<td>' + E(x) + '</td>'; }).join('') + '<td><button class="btn p" style="height:32px" onclick="openCard(\'' + J(r[0]) + '\')">Open</button></td></tr>'); });
+  h.push('</tbody></table></div><div class="pg"><button class="btn" onclick="MP=Math.max(0,MP-1);master()">‹ Prev</button>Page ' + (MP + 1) + ' / ' + pages + '<button class="btn" onclick="MP=MP+1;master()">Next ›</button></div></div>');
+  var qq = F.q; document.getElementById('main').innerHTML = h.join(''); focusQ(qq);
+}
+function masterQ() { F.q = document.getElementById('q').value; MP = 0; clearTimeout(masterQ.h); masterQ.h = setTimeout(master, 250); }
+function team() { var t = BOOT.team || [], h = [head('Team & links', 'الفريق واللينكات — كل موظف بلينكه وصلاحياته')];
+  h.push('<div class="card tw"><table><thead><tr><th>Employee</th><th>Processes</th><th>App link · لينك البرنامج</th><th></th></tr></thead><tbody>');
+  t.forEach(function (x, i) { var lk = APP_HOME ? APP_HOME + '?emp=' + encodeURIComponent(x.link.split('emp=')[1] || '') : x.link; h.push('<tr><td><b>' + E(x.name) + '</b></td><td class="wrap">' + E((x.sheets || []).join(' · ') || '—') + '</td><td><input id="lk' + i + '" readonly value="' + E(lk) + '" style="width:360px;height:32px;border:1px solid #C8D1E0;border-radius:8px;padding:0 8px;font-size:12px"></td><td><button class="btn" onclick="cp(' + i + ')">Copy · نسخ</button></td></tr>'); });
+  if (!t.length) h.push('<tr><td colspan="4" class="empty">No active employees yet · مفيش موظفين نشطين</td></tr>');
+  h.push('</tbody></table></div><div class="card" style="padding:14px 16px;font-size:13px">Add employees, assign processes and permissions from the Team and Access tabs · ضيف الموظفين وعيّن العمليات والصلاحيات من تبويب الفريق والصلاحيات <a class="btn p" style="margin-left:10px" target="_blank" href="' + E(URL0 + '?k=' + encodeURIComponent(AUTH().k) + '&tab=team') + '">Open Team tab · افتح الفريق</a></div>');
+  document.getElementById('main').innerHTML = h.join('');
+}
+function cp(i) { var x = document.getElementById('lk' + i); x.select(); try { document.execCommand('copy'); } catch (e) {} try { navigator.clipboard.writeText(x.value); } catch (e) {} toast('Link copied · اتنسخ'); }
+
+/* ---------- equipment card inside the program ---------- */
+function openCard(code) { code = String(code || '').trim().toUpperCase(); if (!code) return; OPEN = code; CT = CT || 'ov';
+  document.getElementById('drawer').classList.add('on'); document.getElementById('shade').classList.add('on');
+  document.getElementById('dcode').textContent = code; document.getElementById('ddesc').textContent = ''; document.getElementById('dfull').href = URL0 + '?m=1&code=' + encodeURIComponent(code);
+  document.getElementById('dtabs').innerHTML = ''; document.getElementById('db').innerHTML = '<div class="card ld">Loading card… · جاري تحميل البطاقة</div>'; loadCard(code, false); }
+function loadCard(code, fresh) { call('appCard', [code, AUTH(), !!fresh], function (c) { if (OPEN !== code) return; CARD = c; document.getElementById('ddesc').textContent = (c.card.desc || '') + (c.card.status ? ' · ' + c.card.status : ''); cardTabs(); cardBody(); }, function () { document.getElementById('db').innerHTML = '<div class="card empty">Could not open this card · مقدرتش أفتح البطاقة</div>'; }); }
+function closeCard() { document.getElementById('drawer').classList.remove('on'); document.getElementById('shade').classList.remove('on'); OPEN = ''; CARD = null; }
+function cardTabs() { var T = [['ov', 'Overview', 'نظرة عامة', IC.card], ['ed', 'Edit data', 'تعديل البيانات', IC.edit], ['dc', 'Documents', 'المستندات', IC.file], ['tk', 'Tasks', 'المهام', IC.task], ['hs', 'History', 'السجل', IC.hist]];
+  document.getElementById('dtabs').innerHTML = T.map(function (t) { return '<button class="dtab' + (CT === t[0] ? ' on' : '') + '" onclick="CT=\'' + t[0] + '\';cardTabs();cardBody()">' + svg(t[3]) + '<span>' + bi(t[1], t[2]) + '</span></button>'; }).join(''); }
+function cardBody() { var c = CARD, b = document.getElementById('db'); if (!c) return; b.innerHTML = CT === 'ed' ? cEdit(c) : CT === 'dc' ? cDocs(c) : CT === 'tk' ? cTasks(c) : CT === 'hs' ? cHist(c) : cOver(c); if (CT === 'dc') upType(); }
+function vcls(s) { return s === 'exp' ? 'r' : s === 'soon' ? 'o' : s === 'ok' ? 'g' : 'n'; }
+function cOver(c) { var k = c.card, r = c.ready || { pct: 0, miss: [] }, h = [];
+  h.push('<div class="card"><div class="ct">Data completeness for ERP <span>· اكتمال البيانات للـ ERP</span></div><div class="row"><div class="prog"><i style="width:' + r.pct + '%;background:' + (r.pct >= 90 ? '#2E9E52' : r.pct >= 60 ? '#E0A100' : '#C62828') + '"></i></div><b>' + r.pct + '%</b></div>' + (r.miss.length ? '<div class="sub" style="padding:0 16px 14px;white-space:normal">Missing · ناقص: ' + E(r.miss.join(' · ')) + '</div>' : '<div class="sub" style="padding:0 16px 14px">Complete ✓ · كاملة</div>') + '</div>');
+  h.push('<div class="card"><div class="ct">Basic data <span>· البيانات الأساسية</span></div><div class="kv">' + (k.basic || []).map(function (x) { return '<div><b>' + E(x[0]) + '</b><span>' + E(x[1]) + '</span></div>'; }).join('') + '</div></div>');
+  if (k.validity && k.validity.length) h.push('<div class="card"><div class="ct">Validity <span>· الصلاحيات والتواريخ</span></div><div class="kv">' + k.validity.map(function (x) { return '<div><b>' + E(x[0]) + '</b><span class="chip ' + vcls(x[2]) + '">' + E(x[1]) + '</span></div>'; }).join('') + '</div></div>');
+  if (k.value && k.value.length) h.push('<div class="card"><div class="ct">Value <span>· القيمة</span></div><div class="kv">' + k.value.map(function (x) { return '<div><b>' + E(x[0]) + '</b><span>' + E(x[1]) + '</span></div>'; }).join('') + '</div></div>');
+  h.push('<div class="card"><div class="ct">Open tasks <span>· المهام المفتوحة · ' + c.tasks.length + '</span></div>' + (c.tasks.length ? '<div class="tw"><table><tbody>' + c.tasks.map(function (t) { return '<tr><td><b>' + E(t.en) + '</b></td><td>' + E(t.stage) + '</td><td>' + (t.due ? '<span class="chip ' + dueCls(t.due) + '">' + E(t.due) + '</span>' : '') + '</td><td>' + E(t.st || 'No status') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">No open tasks · مفيش مهام مفتوحة</div>') + '</div>');
+  return h.join(''); }
+function fPerm(c, h) { var H = String(h).toUpperCase(); return c.can[/PLATE|CHASSIS|SERIAL|CUSTOM/.test(H) ? 'edit_ids' : /^LOCATION/.test(H) ? 'edit_location' : /^OWNER/.test(H) ? 'edit_owner' : /EXPIRY|VALID UNTIL/.test(H) ? 'edit_dates' : 'edit_basic']; }
+function cEdit(c) { if (!c.fields.length) return '<div class="card empty">No editable fields · مفيش خانات للتعديل</div>'; var any = false;
+  var h = '<div class="card"><div class="ct">Edit equipment data <span>· تعديل بيانات المعدة — saves to MASTER and every sheet</span></div><div class="fm">' + c.fields.map(function (f, i) { var ok = fPerm(c, f.h); if (ok) any = true; var dis = ok ? '' : ' disabled title="No permission · مفيش صلاحية"', lab = '<label>' + E(f.h) + (f.ar ? ' · ' + E(f.ar) : '');
+    if (f.type === 'list') return lab + '<select id="f' + i + '" data-h="' + E(f.h) + '" data-o="' + E(f.val) + '" onchange="fCh(this)"' + dis + '><option value=""></option>' + (f.opts || []).map(function (o) { return '<option' + (o === f.val ? ' selected' : '') + '>' + E(o) + '</option>'; }).join('') + ((f.opts || []).indexOf(f.val) < 0 && f.val ? '<option selected>' + E(f.val) + '</option>' : '') + '</select></label>';
+    return lab + '<input id="f' + i + '" type="' + (f.type === 'date' ? 'date' : 'text') + '" data-h="' + E(f.h) + '" data-o="' + E(f.val) + '" value="' + E(f.val) + '" oninput="fCh(this)"' + dis + '></label>'; }).join('') + '</div>';
+  return h + '<div class="row"><button class="btn p" id="fSave" onclick="fSave()" disabled>' + svg(IC.edit) + 'Save changes · احفظ التعديلات</button><span class="sub" id="fN"></span>' + (any ? '' : '<span class="chip y">View only · عرض بس</span>') + '</div></div>'; }
+function fCh(el) { el.classList.toggle('ch', el.value !== el.getAttribute('data-o')); var n = document.querySelectorAll('.fm .ch').length; document.getElementById('fSave').disabled = !n; document.getElementById('fN').textContent = n ? n + ' changed · اتغيّر' : ''; }
+function fSave() { var ch = {}, n = 0; Array.prototype.forEach.call(document.querySelectorAll('.fm .ch'), function (el) { ch[el.getAttribute('data-h')] = el.value; n++; }); if (!n) return; var b = document.getElementById('fSave'); b.disabled = true; b.textContent = 'Saving… · جاري الحفظ';
+  call('appMeSave', [OPEN, ch, AUTH()], function (r) { toast('✔ ' + (r && r.n != null ? r.n : n) + ' saved to MASTER and sheets · اتحفظ في الماستر والشيتات'); loadCard(OPEN, true); }, function () { b.disabled = false; b.textContent = 'Save changes · احفظ التعديلات'; }); }
+function cDocs(c) { var canUp = c.can.upload_docs || c.can.upload_photos, h = [];
+  h.push('<div class="card"><div class="ct">Upload a document or photo <span>· رفع مستند أو صورة — goes straight to the equipment folder on Drive</span></div>' + (canUp ? '<div class="row"><select id="uT" onchange="upType()" style="min-width:260px">' + c.types.map(function (t) { var ok = /photo|front|back|right|left|odometer|hour|vin|gps/i.test(t.key) ? c.can.upload_photos : c.can.upload_docs; return '<option value="' + E(t.key) + '"' + (ok ? '' : ' disabled') + '>' + E(t.label) + ' · ' + E(t.ar) + '</option>'; }).join('') + '</select><input type="date" id="uE" title="Expiry date · تاريخ الانتهاء" style="display:none"><input type="file" id="uF" accept="image/*,application/pdf"><button class="btn p" id="uB" onclick="upload()">' + svg(IC.up) + 'Upload · ارفع</button></div><div class="sub" id="uX" style="padding:0 16px 14px"></div>' : '<div class="empty">No upload permission · مفيش صلاحية رفع</div>') + '</div>');
+  h.push('<div class="card"><div class="ct">Documents <span>· المستندات · ' + E(c.progress) + (c.folderUrl ? ' · <a target="_blank" href="' + E(c.folderUrl) + '">Drive folder · فولدر الدرايف</a>' : '') + '</span></div><div class="tw"><table><thead><tr><th>Document</th><th>Status</th><th>Files</th></tr></thead><tbody>' + c.docs.map(function (d) { return '<tr><td><b>' + E(d.label) + '</b><div class="sub" style="font-size:11px">' + E(d.ar) + '</div></td><td>' + (!d.need ? '<span class="chip n">— Not required</span>' : d.state === '✔' ? '<span class="chip g">✔ Uploaded</span>' : '<span class="chip r">✘ Missing</span>') + '</td><td class="wrap">' + (d.files || []).map(function (f) { return '<a class="btn" style="height:30px;margin:2px" target="_blank" href="' + E(f.url) + '">View · عرض</a>' + (c.can.delete_docs ? '<button class="btn" style="height:30px;margin:2px;color:#8E1F1F" onclick="delDoc(\'' + J(f.id) + '\',\'' + J(f.name) + '\')">Delete · حذف</button>' : ''); }).join('') + '</td></tr>'; }).join('') + '</tbody></table></div></div>');
+  return h.join(''); }
+function upType() { var s = document.getElementById('uT'); if (!s || !CARD) return; var t = CARD.types.filter(function (x) { return x.key === s.value; })[0] || {}, e = document.getElementById('uE'); e.style.display = t.exp ? '' : 'none'; document.getElementById('uX').textContent = t.exp ? t.exp + ' — required · مطلوب' : ''; }
+function shrink(file) { return new Promise(function (res) { if (!/^image\//.test(file.type) || file.size < 1.5e6) return res(file); var img = new Image(), u = URL.createObjectURL(file); img.onload = function () { var k = Math.min(1, 2000 / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); cv.toBlob(function (b) { URL.revokeObjectURL(u); res(b || file); }, 'image/jpeg', 0.85); }; img.onerror = function () { res(file); }; img.src = u; }); }
+function upload() { var t = CARD.types.filter(function (x) { return x.key === document.getElementById('uT').value; })[0], f = (document.getElementById('uF').files || [])[0], e = document.getElementById('uE').value, b = document.getElementById('uB');
+  if (!t) return toast('Choose the document type · اختار نوع المستند', true); if (!f) return toast('Choose a file · اختار الملف', true); if (t.exp && !e) return toast('Enter the expiry date first · اكتب تاريخ الانتهاء الأول', true);
+  b.disabled = true; b.textContent = 'Uploading… · جاري الرفع';
+  shrink(f).then(function (bl) { var rd = new FileReader(); rd.onload = function () { var data = String(rd.result).split(',')[1], img = bl !== f;
+    call('appUpload', [{ code: OPEN, typeKey: t.key, fileName: img ? f.name.replace(/\.[^.]+$/, '') + '.jpg' : f.name, mimeType: img ? 'image/jpeg' : (f.type || 'application/pdf'), data: data, exp: t.exp ? e : '' }, AUTH()], function (r) { toast('✔ Uploaded to ' + OPEN + ' folder — MASTER updated · اترفع في فولدر المعدة'); CT = 'dc'; loadCard(OPEN, true); }, function () { b.disabled = false; b.textContent = 'Upload · ارفع'; }); }; rd.readAsDataURL(bl); }); }
+function delDoc(id, name) { if (!confirm('Delete ' + name + '?\nIt goes to Drive trash and can be restored · هيروح سلة المحذوفات ويرجع لو احتجت')) return; call('appDelDoc', [OPEN, id, AUTH()], function () { toast('Deleted · اتحذف'); loadCard(OPEN, true); }); }
+function cTasks(c) { var h = [];
+  h.push('<div class="card"><div class="ct">Tasks for ' + E(c.code) + ' <span>· مهام المعدة</span></div>' + (c.tasks.length ? '<div class="tw"><table><thead><tr><th>Process</th><th>Stage</th><th>Due</th><th>Status</th><th>Notes</th></tr></thead><tbody>' + c.tasks.map(function (t) { return '<tr><td><b>' + E(t.en) + '</b><div class="sub" style="font-size:11px">' + E(t.ar) + '</div></td><td>' + E(t.stage) + '</td><td>' + (t.due ? '<span class="chip ' + dueCls(t.due) + '">' + E(t.due) + '</span>' : '—') + '</td><td>' + stSel({ id: t.id, edit: t.edit, statuses: c.statuses, canDone: c.own }, t) + '</td><td class="wrap">' + E(t.note) + (t.edit ? ' <button class="btn" style="height:28px;padding:0 8px" onclick="addNote(\'' + t.id + '\',\'' + J(t.key) + '\')">+ Note</button>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">No open tasks · مفيش مهام مفتوحة</div>') + '</div>');
+  if (c.can.add_tasks) h.push('<div class="card"><div class="ct">Add a task <span>· إضافة مهمة — the equipment goes to that task sheet</span></div><div class="row"><select id="tkS" style="min-width:260px">' + c.taskList.map(function (t) { return '<option>' + E(t) + '</option>'; }).join('') + '</select><input id="tkN" placeholder="Note (optional) · ملاحظة" style="flex:1;min-width:200px"><button class="btn p" id="tkB" onclick="addTask()">+ Add · ضيف</button></div><div id="tkM"></div></div>');
+  return h.join(''); }
+function addTask() { var t = document.getElementById('tkS').value, n = document.getElementById('tkN').value, b = document.getElementById('tkB'); b.disabled = true;
+  call('appAddTask', [OPEN, t, n, AUTH()], function (r) { b.disabled = false; var m = document.getElementById('tkM'); if (r.ok && r.ok.length) { m.className = 'msg ok'; m.textContent = '✔ Added to ' + String(r.sheet).replace(/^\d+- /, '') + ' · اتضافت'; setTimeout(function () { loadCard(OPEN, true); }, 900); } else { m.className = 'msg err'; m.textContent = '✘ Not added · ماتضافتش — ' + (((r.why || {})[OPEN]) || (r.bad && r.bad.length ? r.bad.join(', ') : 'Already there · موجودة بالفعل')); } }, function () { b.disabled = false; }); }
+function cHist(c) { return '<div class="card"><div class="ct">History <span>· سجل التعديلات — who changed what and when</span></div>' + (c.hist.length ? '<div class="tw"><table><thead><tr><th>When</th><th>What</th><th>From</th><th>To</th><th>By / source</th></tr></thead><tbody>' + c.hist.map(function (x) { return '<tr><td>' + E(x.at) + '</td><td>' + E(x.what) + '</td><td class="wrap">' + E(x.from) + '</td><td class="wrap">' + E(x.to) + '</td><td class="wrap">' + E(x.by) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">No changes logged yet · لسه مفيش تعديلات متسجلة</div>') + '</div>'; }
+
+/* ---------- reports ---------- */
+function report(id) { var r = REPS.filter(function (x) { return x.id === id; })[0] || { en: 'Report', ar: 'تقرير' }, m = document.getElementById('main');
+  m.innerHTML = head(r.en, r.ar) + '<div class="card ld">Loading… · جاري التحميل</div>';
+  call('appReport', [id, AUTH()], function (d) { if (VIEW !== 'rep:' + id) return; var n = d.rows.length ? d.rows[0].length : 0;
+    var h = head(d.en, d.ar + ' · ' + d.sheet + ' · ' + d.at) + '<div class="card tw"><table class="rep"><tbody>' + d.rows.map(function (row) { var cells = row.filter(String).length; if (cells === 1 && row[0]) return '<tr class="t"><td colspan="' + n + '">' + E(row[0]) + '</td></tr>'; return '<tr>' + row.map(function (x) { return '<td>' + (/^[A-Za-z]{1,5}[-\/]?\d{2,}/.test(x) && x.length < 40 ? codesH(x) : E(x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    m.innerHTML = h; }); }
+
+/* ---------- ERP data ---------- */
+function erp() { var m = document.getElementById('main'); m.innerHTML = head('ERP data', 'داتا الـ ERP — clean tables ready to upload') + '<div class="card ld">Loading… · جاري التحميل</div>';
+  call('appExpList', [AUTH()], function (d) { if (VIEW !== 'erp') return; var h = [head('ERP data', 'داتا الـ ERP · جداول نضيفة جاهزة للرفع على السيستم · ' + d.at)];
+    h.push('<div class="card"><div class="ct">Tables <span>· الجداول — every file: one header row, English column names, one row per record</span></div><div class="tw"><table><thead><tr><th>Table</th><th>Source</th><th>Rows</th><th></th></tr></thead><tbody>' + d.list.map(function (x) { return '<tr><td><b>' + E(x.en) + '</b><div class="sub" style="font-size:11px">' + E(x.ar) + '</div></td><td>' + E(x.sheet || (x.id === 'docs' ? 'Drive folders' : 'Task sheets')) + '</td><td>' + (x.rows == null ? '—' : Number(x.rows).toLocaleString('en-US')) + '</td><td><button class="btn p" id="ex_' + x.id + '" onclick="expDl(\'' + x.id + '\')">' + svg(IC.up) + 'Download CSV · نزّل</button></td></tr>'; }).join('') + '</tbody></table></div></div>');
+    h.push('<div class="card"><div class="ct">Equipment data completeness <span>· اكتمال بيانات المعدات في الماستر</span></div><div class="tw"><table><thead><tr><th>Field</th><th style="width:45%">Filled</th><th>Count</th></tr></thead><tbody>' + d.quality.map(function (q) { return '<tr><td><b>' + E(q.h) + '</b></td><td><div class="qbar"><div class="prog"><i style="width:' + q.pct + '%;background:' + (q.pct >= 90 ? '#2E9E52' : q.pct >= 60 ? '#E0A100' : '#C62828') + '"></i></div><b>' + q.pct + '%</b></div></td><td>' + q.filled.toLocaleString('en-US') + ' / ' + q.total.toLocaleString('en-US') + '</td></tr>'; }).join('') + '</tbody></table></div></div>');
+    m.innerHTML = h.join(''); }); }
+function csv(cols, rows) { var q = function (v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return '﻿' + [cols].concat(rows).map(function (r) { return r.map(q).join(','); }).join('\r\n'); }
+function expDl(id) { var b = document.getElementById('ex_' + id); b.disabled = true; b.textContent = id === 'docs' ? 'Reading Drive… · بيقرا الدرايف (دقيقة)' : 'Preparing… · بيجهّز';
+  call('appExport', [id, AUTH()], function (d) { b.disabled = false; b.innerHTML = svg(IC.up) + 'Download CSV · نزّل'; var blob = new Blob([csv(d.cols, d.rows)], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = d.file + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); toast('✔ ' + d.rows.length.toLocaleString('en-US') + ' rows · ' + d.file + '.csv'); }, function () { b.disabled = false; b.innerHTML = svg(IC.up) + 'Download CSV · نزّل'; }); }
+
+function refreshQuiet() { if (VIEW === 'home' && BOOT.who.own) return home(); if (VIEW === 'master' || VIEW === 'team' || VIEW === 'erp' || VIEW.indexOf('rep:') === 0) return; var ids = VIEW === 'home' ? BOOT.procs.map(function (p) { return p.id; }) : [VIEW], left = ids.length;
+  ids.forEach(function (id) { call('appSheet', [id, AUTH()], function (d) { DATA[id] = d; if (--left === 0) { if (VIEW === 'home') myRender(); else proc(); } }); }); }
+var LASTB = 0; document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && BOOT && Date.now() - LASTB > 15000) { LASTB = Date.now(); boot(true); } });
+setInterval(function () { if (!OPEN && BOOT && document.visibilityState === 'visible' && !(document.activeElement && /SELECT|INPUT|TEXTAREA/.test(document.activeElement.tagName))) boot(true); }, 90000);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && OPEN) closeCard(); });
+var APP_HOME = 'https://muhla-equipment.github.io/';
+start();
+</script>
+</body>
+</html>
