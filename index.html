@@ -127,8 +127,12 @@ function start() {
   if (window.google && google.script && google.script.url) return google.script.url.getLocation(function (loc) { go(loc && loc.parameter); });
   var p = {}; new URLSearchParams(location.search).forEach(function (v, k) { p[k] = v; }); if (p.k || p.emp) try { history.replaceState(null, '', location.pathname); } catch (e) {} go(p);
 }
-function boot(quiet) {
-  call('appBoot', [AUTH()], function (b) { BOOT = b; if (b.who.own && !REPS.length) call('appReports', [AUTH()], function (r) { REPS = r || []; nav(); }); nav(); if (!quiet) show(VIEW); else refreshQuiet(); }, function () { document.getElementById('main').innerHTML = '<div class="card empty">Open your personal link · افتح اللينك الخاص بيك<br><br>Ask Mohamed for it · اطلبه من محمد</div>'; });
+function cKey() { var a = AUTH(); return 'muhlaC_' + (a.k ? 'o' : 'e' + a.t); }
+function cGet() { try { return JSON.parse(localStorage.getItem(cKey()) || 'null'); } catch (e) { return null; } }
+function cPut(o) { try { localStorage.setItem(cKey(), JSON.stringify(o)); } catch (e) {} }
+function applyInit(d, quiet) { BOOT = d.boot; REPS = d.reports || []; Object.keys(d.sheets || {}).forEach(function (k) { DATA[k] = d.sheets[k]; }); nav(); if (!quiet) show(VIEW); else refreshQuiet(); }
+function boot(quiet) { var c = (!quiet && !BOOT) ? cGet() : null; if (c && c.boot) applyInit(c, false);
+  call('appInit', [AUTH()], function (d) { cPut(d); applyInit(d, !!BOOT && (quiet || !!c)); }, function () { if (!BOOT) document.getElementById('main').innerHTML = '<div class="card empty">Open your personal link · افتح اللينك الخاص بيك<br><br>Ask Mohamed for it · اطلبه من محمد</div>'; });
 }
 function nav() {
   var b = BOOT, h = [], it = function (id, en, ar, ic, cnt) { h.push('<button class="nv' + (VIEW === id ? ' on' : '') + '" onclick="show(\'' + id + '\')">' + svg(IC[ic] || IC.task) + '<span>' + E(en) + '<span class="ar">' + E(ar) + '</span></span>' + (cnt !== '' && cnt != null ? '<span class="cnt">' + E(cnt) + '</span>' : '') + '</button>'); };
@@ -157,8 +161,9 @@ function show(v) { VIEW = v; F = { tile: 'all', loc: '', q: '' }; MP = 0; nav();
   if (v === 'erp') return erp();
   if (v.indexOf('rep:') === 0) return report(v.slice(4));
   var p = P(v); if (!p) return show('home');
+  if (DATA[v]) return proc();
   m.innerHTML = head(p.en, p.ar) + '<div class="card ld">Loading… · جاري التحميل</div>';
-  call('appSheet', [v, AUTH()], function (d) { DATA[v] = d; proc(); });
+  call('appSheet', [v, AUTH()], function (d) { DATA[v] = d; if (VIEW === v) proc(); });
 }
 function home() {
   var b = BOOT, h = [head('Home', 'الرئيسية · ' + (b.priAt || ''), search('Code → open card · اكتب الكود واضغط Enter', 'goCode()'))];
@@ -180,8 +185,8 @@ function myTasks() {
   b.procs.forEach(function (p) { ['all', 'od', 'ds', 'nd', 'dn'].forEach(function (k) { tot[k] += Number(p.k[k] || 0); }); });
   var h = [head('My tasks', 'مهامي — ' + b.procs.length + ' processes', search('Search my tasks · ابحث في مهامي', 'myFilter()'))];
   h.push('<div class="tiles" style="grid-template-columns:repeat(5,minmax(0,1fr))">' + tileH('all', 'Total: ' + tot.all, 'الإجمالي', '#2B2B2B', '#fff') + tileH('od', 'Overdue: ' + tot.od, 'متأخر', '#FFCDD2', '#8E1F1F') + tileH('ds', 'Due soon: ' + tot.ds, 'قرب ميعاده', '#FFE0B2', '#8A4A00') + tileH('nd', 'No date: ' + tot.nd, 'من غير تاريخ', '#E3E8EE', '#37474F') + tileH('dn', 'Done: ' + tot.dn, 'خلصت', '#D3ECD5', '#1E5E25') + '</div><div id="mt"></div>');
-  m.innerHTML = h.join(''); var left = b.procs.length; if (!left) { document.getElementById('mt').innerHTML = '<div class="card empty">No processes assigned yet · لسه مفيش عمليات متعينة لك</div>'; return; }
-  b.procs.forEach(function (p) { call('appSheet', [p.id, AUTH()], function (d) { DATA[p.id] = d; if (--left === 0) myRender(); }); });
+  var q0 = F.q; m.innerHTML = h.join(''); focusQ(q0); if (!b.procs.length) { document.getElementById('mt').innerHTML = '<div class="card empty">No processes assigned yet · لسه مفيش عمليات متعينة لك</div>'; return; }
+  myRender();
 }
 function myFilter(enter) { F.q = (document.getElementById('q') || {}).value || ''; myRender(); }
 function myRender() { var h = [], q = F.q.toLowerCase();
@@ -293,8 +298,7 @@ function csv(cols, rows) { var q = function (v) { v = String(v == null ? '' : v)
 function expDl(id) { var b = document.getElementById('ex_' + id); b.disabled = true; b.textContent = id === 'docs' ? 'Reading Drive… · بيقرا الدرايف (دقيقة)' : 'Preparing… · بيجهّز';
   call('appExport', [id, AUTH()], function (d) { b.disabled = false; b.innerHTML = svg(IC.up) + 'Download CSV · نزّل'; var blob = new Blob([csv(d.cols, d.rows)], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = d.file + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); toast('✔ ' + d.rows.length.toLocaleString('en-US') + ' rows · ' + d.file + '.csv'); }, function () { b.disabled = false; b.innerHTML = svg(IC.up) + 'Download CSV · نزّل'; }); }
 
-function refreshQuiet() { if (VIEW === 'home' && BOOT.who.own) return home(); if (VIEW === 'master' || VIEW === 'team' || VIEW === 'erp' || VIEW.indexOf('rep:') === 0) return; var ids = VIEW === 'home' ? BOOT.procs.map(function (p) { return p.id; }) : [VIEW], left = ids.length;
-  ids.forEach(function (id) { call('appSheet', [id, AUTH()], function (d) { DATA[id] = d; if (--left === 0) { if (VIEW === 'home') myRender(); else proc(); } }); }); }
+function refreshQuiet() { if (OPEN) return; var ae = document.activeElement; if (ae && /SELECT|INPUT|TEXTAREA/.test(ae.tagName)) return; if (VIEW === 'home') return BOOT.who.own ? home() : myTasks(); if (P(VIEW) && DATA[VIEW]) proc(); }
 var LASTB = 0; document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && BOOT && Date.now() - LASTB > 15000) { LASTB = Date.now(); boot(true); } });
 setInterval(function () { if (!OPEN && BOOT && document.visibilityState === 'visible' && !(document.activeElement && /SELECT|INPUT|TEXTAREA/.test(document.activeElement.tagName))) boot(true); }, 90000);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && OPEN) closeCard(); });
