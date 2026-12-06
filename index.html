@@ -135,7 +135,7 @@ function cGet() { try { return JSON.parse(localStorage.getItem(cKey()) || 'null'
 function cPut(o) { try { localStorage.setItem(cKey(), JSON.stringify(o)); } catch (e) {} }
 function applyInit(d, quiet) { BOOT = d.boot; REPS = d.reports || []; if (d.guide) GUIDE = d.guide; Object.keys(d.sheets || {}).forEach(function (k) { DATA[k] = d.sheets[k]; }); nav(); if (!quiet) show(VIEW); else refreshQuiet(); }
 function boot(quiet) { var c = (!quiet && !BOOT) ? cGet() : null; if (c && c.boot) applyInit(c, false);
-  call('appInit', [AUTH()], function (d) { cPut(d); applyInit(d, !!BOOT && (quiet || !!c)); }, function () { if (!BOOT) document.getElementById('main').innerHTML = '<div class="card empty">Open your personal link · افتح اللينك الخاص بيك<br><br>Ask Mohamed for it · اطلبه من محمد</div>'; });
+  call('appInit', [AUTH()], function (d) { cPut(d); applyInit(d, !!BOOT && (quiet || !!c)); }, function (e) { if (!BOOT) loginView(/personal link/i.test(String(e && e.message || e)) ? '' : String(e && e.message || e)); });
 }
 function nav() {
   var b = BOOT, h = [], it = function (id, en, ar, ic, cnt) { h.push('<button class="nv' + (VIEW === id ? ' on' : '') + '" onclick="show(\'' + id + '\')">' + svg(IC[ic] || IC.task) + '<span>' + E(en) + '<span class="ar">' + E(ar) + '</span></span>' + (cnt !== '' && cnt != null ? '<span class="cnt">' + E(cnt) + '</span>' : '') + '</button>'); };
@@ -340,6 +340,19 @@ function guide() { var G = GUIDE || { procs: [], contacts: [] }, h = [head('Work
   (G.procs || []).forEach(function (p) { if (p.steps.length) h.push(guideCard(p.id)); });
   h.push('<div class="card"><div class="ct">Working on many equipment at once <span>· الشغل على كذا معدة مرة واحدة</span></div><ol class="steps"><li><div>Open a process, tick the equipment (or the box in the header to select all shown), then set the status for all of them, or export them as Excel or PDF — one section per site, ready to send.</div><div class="sub" dir="rtl" style="white-space:normal">افتح العملية، وعلّم المعدات أو المربع اللي فوق عشان تختار كل الظاهر، وبعدين غيّر الحالة للكل أو صدّرهم Excel أو PDF — جزء لكل موقع جاهز يتبعت.</div></li><li><div>Filter by location first to prepare one site\u2019s package.</div><div class="sub" dir="rtl" style="white-space:normal">اختار الموقع من الفلتر الأول عشان تجهّز ملف موقع واحد.</div></li></ol></div>');
   document.getElementById('main').innerHTML = h.join(''); }
+
+/* ---------- sign in once per device with a code sent by email ---------- */
+var LG = {};
+function loginView(msg) { var inp = 'width:100%;height:46px;border:1px solid #C8D1E0;border-radius:8px;padding:0 12px;font-size:16px;margin:6px 0 12px';
+  document.getElementById('nav').innerHTML = '';
+  document.getElementById('main').innerHTML = '<div class="card" style="max-width:440px;width:100%;margin:40px auto;padding:22px"><h2 style="margin:0;color:#1B2A4A">Sign in</h2><div class="sub" dir="rtl" style="margin:2px 0 16px">تسجيل الدخول — مرة واحدة بس على كل جهاز</div>' + (msg ? '<div class="msg err" style="margin:0 0 12px">' + E(msg) + '</div>' : '') +
+    '<div id="lg1"><div class="sub">Your email</div><div class="sub" dir="rtl">إيميلك</div><input id="lgE" type="email" autocomplete="email" style="' + inp + '" value="' + E(LG.email || '') + '" onkeydown="if(event.key===\'Enter\')lgSend()"><button class="btn p" style="width:100%;justify-content:center;height:46px" onclick="lgSend()">Send code · ابعت الكود</button></div>' +
+    '<div id="lg2" style="display:none"><div class="sub">Enter the 6-digit code from your email</div><div class="sub" dir="rtl">اكتب الكود اللي وصلك على الإيميل</div><input id="lgC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="' + inp + ';font-size:26px;letter-spacing:8px;text-align:center" onkeydown="if(event.key===\'Enter\')lgCode()"><button class="btn p" style="width:100%;justify-content:center;height:46px" onclick="lgCode()">Sign in · ادخل</button><button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="lgSend()">Send again · ابعت تاني</button></div></div>'; }
+function lgSend() { var el = document.getElementById('lgE'), e = String((el && el.value) || LG.email || '').trim(); if (!e) return toast('Enter your email · اكتب إيميلك', true); LG.email = e; toast('Sending… · جاري الإرسال');
+  call('appLoginStart', [e], function () { document.getElementById('lg1').style.display = 'none'; document.getElementById('lg2').style.display = ''; document.getElementById('lgC').focus(); toast('Check your email · شوف إيميلك'); }); }
+function lgCode() { var c = String(document.getElementById('lgC').value || '').trim(); if (c.length < 6) return toast('Enter the 6 digits · اكتب الـ 6 أرقام', true);
+  call('appLoginCode', [LG.email, c], function (w) { try { if (w.k) { localStorage.setItem('muhlaOwnerK', w.k); ss('muhlaAs', 'own'); } else if (w.t) { localStorage.setItem('muhlaEmpT', w.t); localStorage.removeItem('muhlaOwnerK'); ss('muhlaAs', 'emp'); } } catch (e) {}
+    BOOT = null; document.getElementById('main').innerHTML = '<div class="ld">Loading… · جاري التحميل</div>'; boot(); }); }
 
 function refreshQuiet() { if (OPEN) return; var ae = document.activeElement; if (ae && /SELECT|INPUT|TEXTAREA/.test(ae.tagName)) return; if (VIEW === 'home') return BOOT.who.own ? home() : myTasks(); if (P(VIEW) && DATA[VIEW]) proc(); }
 var LASTB = 0; document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && BOOT && Date.now() - LASTB > 15000) { LASTB = Date.now(); boot(true); } });
