@@ -116,7 +116,7 @@ function J(x) { return E(String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
 function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 function AUTH() { var k = '', t = ''; try { k = localStorage.getItem('muhlaOwnerK') || ''; t = localStorage.getItem('muhlaEmpT') || ''; } catch (e) {} if (ss('muhlaAs') === 'emp') k = ''; return { k: k, t: t }; }
 function toast(m, err) { var t = document.getElementById('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.display = 'none'; }, err ? 7000 : 2600); }
-function call(fn, args, ok, fail) { var bad = function (e) { toast(String(e && e.message || e), true); if (fail) fail(e); };
+function call(fn, args, ok, fail) { var bad = function (e) { if (fail && fail(e) === true) return; toast(String(e && e.message || e), true); };
   if (window.google && google.script && google.script.run) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad); return r[fn].apply(r, args); }
   fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) }).then(function (x) { return x.json(); }).then(function (j) { if (j && j.ok) ok(j.r); else bad((j && j.e) || 'Error'); }).catch(function (e) { bad('Connection problem — try again · مشكلة اتصال، جرّب تاني'); }); }
 function P(id) { return (BOOT && BOOT.procs || []).filter(function (x) { return x.id === id; })[0]; }
@@ -135,7 +135,7 @@ function cGet() { try { return JSON.parse(localStorage.getItem(cKey()) || 'null'
 function cPut(o) { try { localStorage.setItem(cKey(), JSON.stringify(o)); } catch (e) {} }
 function applyInit(d, quiet) { BOOT = d.boot; REPS = d.reports || []; if (d.guide) GUIDE = d.guide; Object.keys(d.sheets || {}).forEach(function (k) { DATA[k] = d.sheets[k]; }); nav(); if (!quiet) show(VIEW); else refreshQuiet(); }
 function boot(quiet) { var c = (!quiet && !BOOT) ? cGet() : null; if (c && c.boot) applyInit(c, false);
-  call('appInit', [AUTH()], function (d) { cPut(d); applyInit(d, !!BOOT && (quiet || !!c)); }, function (e) { if (!BOOT) loginView(/personal link/i.test(String(e && e.message || e)) ? '' : String(e && e.message || e)); });
+  call('appInit', [AUTH()], function (d) { cPut(d); applyInit(d, !!BOOT && (quiet || !!c)); }, function (e) { if (!BOOT) { loginView(''); return true; } });
 }
 function nav() {
   var b = BOOT, h = [], it = function (id, en, ar, ic, cnt) { h.push('<button class="nv' + (VIEW === id ? ' on' : '') + '" onclick="show(\'' + id + '\')">' + svg(IC[ic] || IC.task) + '<span>' + E(en) + '<span class="ar">' + E(ar) + '</span></span>' + (cnt !== '' && cnt != null ? '<span class="cnt">' + E(cnt) + '</span>' : '') + '</button>'); };
@@ -348,11 +348,11 @@ function loginView(msg) { var inp = 'width:100%;height:46px;border:1px solid #C8
   document.getElementById('main').innerHTML = '<div class="card" style="max-width:440px;width:100%;margin:40px auto;padding:22px"><h2 style="margin:0;color:#1B2A4A">Sign in</h2><div class="sub" dir="rtl" style="margin:2px 0 16px">تسجيل الدخول — مرة واحدة بس على كل جهاز</div>' + (msg ? '<div class="msg err" style="margin:0 0 12px">' + E(msg) + '</div>' : '') +
     '<div id="lg1"><div class="sub">Your email</div><div class="sub" dir="rtl">إيميلك</div><input id="lgE" type="email" autocomplete="email" style="' + inp + '" value="' + E(LG.email || '') + '" onkeydown="if(event.key===\'Enter\')lgSend()"><button class="btn p" style="width:100%;justify-content:center;height:46px" onclick="lgSend()">Send code · ابعت الكود</button></div>' +
     '<div id="lg2" style="display:none"><div class="sub">Enter the 6-digit code from your email</div><div class="sub" dir="rtl">اكتب الكود اللي وصلك على الإيميل</div><input id="lgC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="' + inp + ';font-size:26px;letter-spacing:8px;text-align:center" onkeydown="if(event.key===\'Enter\')lgCode()"><button class="btn p" style="width:100%;justify-content:center;height:46px" onclick="lgCode()">Sign in · ادخل</button><button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="lgSend()">Send again · ابعت تاني</button></div></div>'; }
-function lgSend() { var el = document.getElementById('lgE'), e = String((el && el.value) || LG.email || '').trim(); if (!e) return toast('Enter your email · اكتب إيميلك', true); LG.email = e; toast('Sending… · جاري الإرسال');
-  call('appLoginStart', [e], function () { document.getElementById('lg1').style.display = 'none'; document.getElementById('lg2').style.display = ''; document.getElementById('lgC').focus(); toast('Check your email · شوف إيميلك'); }); }
-function lgCode() { var c = String(document.getElementById('lgC').value || '').trim(); if (c.length < 6) return toast('Enter the 6 digits · اكتب الـ 6 أرقام', true);
-  call('appLoginCode', [LG.email, c], function (w) { try { if (w.k) { localStorage.setItem('muhlaOwnerK', w.k); ss('muhlaAs', 'own'); } else if (w.t) { localStorage.setItem('muhlaEmpT', w.t); localStorage.removeItem('muhlaOwnerK'); ss('muhlaAs', 'emp'); } } catch (e) {}
-    BOOT = null; document.getElementById('main').innerHTML = '<div class="ld">Loading… · جاري التحميل</div>'; boot(); }); }
+function lgSend() { if (LG.busy) return; var el = document.getElementById('lgE'), e = String((el && el.value) || LG.email || '').trim(); if (!e) return toast('Enter your email · اكتب إيميلك', true); LG.email = e; LG.busy = 1; toast('Sending… · جاري الإرسال');
+  call('appLoginStart', [e], function () { LG.busy = 0; document.getElementById('lg1').style.display = 'none'; document.getElementById('lg2').style.display = ''; document.getElementById('lgC').focus(); toast('Check your email · شوف إيميلك'); }, function () { LG.busy = 0; }); }
+function lgCode() { if (LG.busy || LG.done) return; var c = String(document.getElementById('lgC').value || '').trim(); if (c.length < 6) return toast('Enter the 6 digits · اكتب الـ 6 أرقام', true); LG.busy = 1;
+  call('appLoginCode', [LG.email, c], function (w) { LG.done = 1; try { if (w.k) { localStorage.setItem('muhlaOwnerK', w.k); ss('muhlaAs', 'own'); } else if (w.t) { localStorage.setItem('muhlaEmpT', w.t); localStorage.removeItem('muhlaOwnerK'); ss('muhlaAs', 'emp'); } } catch (e) {}
+    BOOT = null; document.getElementById('main').innerHTML = '<div class="ld">Loading… · جاري التحميل</div>'; boot(); }, function () { LG.busy = 0; }); }
 
 function refreshQuiet() { if (OPEN) return; var ae = document.activeElement; if (ae && /SELECT|INPUT|TEXTAREA/.test(ae.tagName)) return; if (VIEW === 'home') return BOOT.who.own ? home() : myTasks(); if (P(VIEW) && DATA[VIEW]) proc(); }
 var LASTB = 0; document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && BOOT && Date.now() - LASTB > 15000) { LASTB = Date.now(); boot(true); } });
