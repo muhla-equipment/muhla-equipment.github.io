@@ -220,7 +220,7 @@ function home() {
   var greet = hr < 12 ? T('Good morning', 'صباح الخير') : T('Good evening', 'مساء الخير');
   h.push('<div class="' + (ar ? 'rtl' : '') + '" style="display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%;margin:0 auto">');
   h.push('<section class="hero"><div class="hi"><div><small>' + E(new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'short' })) + '</small><b>' + E(greet + (ar ? '، ' : ', ') + first) + '</b></div><button class="hbtn" onclick="setLang()" aria-label="' + T('Switch to Arabic', 'English') + '">' + (ar ? 'EN' : 'ع') + '</button></div>' + search(T('Type a code, e.g. DT159', 'اكتب كود المعدة، مثلاً DT159'), 'goCode()') + '</section>');
-  var G = [], by = {}; (b.pri || []).forEach(function (r) { var k = String(r[1] || '').trim(); if (!k) return; if (!by[k]) { by[k] = { what: k, rows: [], n: 0 }; G.push(by[k]); } var c = String(r[0] || '').split(/\s*[·,،]\s*/).filter(String).length; by[k].n += c || 1; by[k].rows.push(r); });
+  var G = [], by = {}; (b.pri || []).forEach(function (r) { var k = String(r[1] || '').trim(); if (!k) return; if (!by[k]) { by[k] = { what: k, rows: [], n: 0 }; G.push(by[k]); } var m0 = String(r[0] || '').match(/^\s*(\d+)\s+(vehicles|equipment|units|معدة|معدات|سيارة)/i), c = m0 ? +m0[1] : String(r[0] || '').split(/\s*[·,،]\s*/).filter(String).length; by[k].n += c || 1; by[k].rows.push(r); });
   var bars = ['#A32A22', '#8A5A00', '#8A5A00', '#2F5496', '#2F5496', '#4A525E'];
   h.push('<div class="sec"><h2>' + T('Do today', 'المطلوب النهاردة') + '</h2><span dir="ltr">' + (b.priAt ? E(b.priAt) : '') + '</span></div>');
   if (!G.length) h.push('<div class="card empty">' + T('Nothing for today', 'مفيش شغل مطلوب النهاردة') + '</div>');
