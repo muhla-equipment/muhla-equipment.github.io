@@ -38,9 +38,9 @@ button,select,input,textarea{font-family:inherit}
 .chip{font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap;display:inline-block}
 .r{background:#FDECEC;color:#8E1F1F}.o{background:#FFF3E0;color:#8A4A00}.g{background:#E3F4E8;color:#1E6B34}.n{background:#EEF1F6;color:#46506A}.y{background:#FFF5D6;color:#6B4A10}
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.tile{height:50px;border-radius:10px;border:2px solid transparent;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tile{min-height:64px;border-radius:12px;border:1px solid #DFE4EC;background:#fff;color:#12203A;padding:10px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-family:inherit;cursor:pointer;white-space:nowrap;text-align:start}.tile:hover{border-color:#7A8CAA}.tile .tl{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#55647E}.tile .tl i{width:8px;height:8px;border-radius:999px;flex:none}.tile b{font-size:24px;line-height:1;font-weight:800}
 .tile small{display:block;font-size:11px;font-weight:400;margin-top:2px}
-.tile.sel{border-color:#1B2A4A}
+.tile.sel{border-color:#1F3864;box-shadow:inset 0 0 0 1px #1F3864;background:#F3F6FC}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .bar select,.bar input{height:40px;border:1px solid #C8D1E0;border-radius:8px;padding:0 10px;font-size:13px;background:#fff}
 .bar .srch input{border:0;height:auto;padding:0}
@@ -133,6 +133,21 @@ td select{height:32px;border:1px solid #C8D1E0;border-radius:8px;font-size:12px}
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:300px;max-width:520px}.dq{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#FBEBE9;color:#A32A22;white-space:nowrap}.dq.ok{background:#E6F4EC;color:#176B44}.dn{font-size:13px;color:#55647E;white-space:normal}.dr{flex-basis:100%;font-size:12px;color:#A32A22}
 table.pt th{vertical-align:bottom;line-height:1.25}.tha{font-size:11px;font-weight:500;color:#8A93A6;margin-top:2px}table.pt td{vertical-align:middle}table.pt td.eq{white-space:nowrap}.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}table.pt select{height:34px;max-width:170px}.btn.sm{height:30px;padding:0 10px;font-size:12px}td.nt{min-width:120px;max-width:260px;white-space:normal}.ntx{font-size:12px;color:#55647E;white-space:pre-line;max-height:54px;overflow:hidden;margin-bottom:4px}
 .colp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px}.colp label{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}.colp input{width:16px;height:16px}
+.dash{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1680px;margin:0 auto}
+.dtop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.dtt{flex:1 1 260px;min-width:0}.dtt h1{margin:0;font-size:22px;color:#12203A}.dtt small{display:block;font-size:13px;color:#55647E;margin-top:2px}
+.dtop .srch{flex:0 1 460px;height:44px;background:#fff}.dtop .hbtn.dl2{height:44px;padding:0 16px;width:auto;color:#1F3864;border-color:#C8D1E0;background:#fff;font-weight:700;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid #DFE4EC;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;font-family:inherit;color:#12203A;text-align:start;min-width:0}
+.kpi:hover{border-color:#7A8CAA}.kpi .kt{font-size:13px;font-weight:600;color:#55647E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kpi>b{font-size:32px;line-height:1;font-weight:800}
+.kb{display:flex;flex-wrap:wrap;gap:6px;min-height:22px}.bdg{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}.bdg.r{background:#FBEBE9;color:#A32A22}.bdg.o{background:#FDF1DF;color:#8A5A00}.kz{font-size:12px;color:#6B7488;white-space:nowrap}
+.dgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;align-items:start}
+.dwork,.dbox{padding:0;overflow:hidden}.dh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #E6EAF1}.dh>div{flex:1}.dh b{font-size:16px;color:#12203A}.dh small{display:block;font-size:12px;color:#6B7488;margin-top:2px}
+.wl .job{border:0;border-bottom:1px solid #EEF1F6;border-radius:0;box-shadow:none}.wl .job:last-child{border-bottom:0}.wl .job:hover{background:#F7F9FC}
+.dside{display:flex;flex-direction:column;gap:16px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 18px;background:none;border:0;border-bottom:1px solid #F1F3F7;cursor:pointer;font-family:inherit;color:#12203A;text-align:start}.srow:last-child{border-bottom:0}.srow:hover{background:#F7F9FC}
+.srow .sn{width:110px;flex:none;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .sn.wide{width:auto;flex:1;white-space:normal}.srow .sb{flex:1;height:8px;border-radius:999px;background:#EDF1F7;overflow:hidden}.srow .sb span{display:block;height:8px;background:#2F5496;border-radius:999px}.srow b{min-width:36px;text-align:end;font-size:14px}
+@media (max-width:1100px){.dgrid{grid-template-columns:1fr}}
+@media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi>b{font-size:26px}.dtop .srch{flex:1 1 100%;order:3}.dtt h1{font-size:19px}}
 </style>
 </head>
 <body>
@@ -215,22 +230,47 @@ function show(v, noHist) { if (v !== VIEW) { FV[VIEW] = { F: F, SEL: SEL, MP: MP
   m.innerHTML = head(p.en, p.ar) + '<div class="card ld">Loading… · جاري التحميل</div>';
   call('appSheet', [v, AUTH()], function (d) { DATA[v] = d; prepRows(); if (VIEW === v) proc(); }, function () { if (VIEW === v) m.innerHTML = head(p.en, p.ar) + failBox('show(\'' + v + '\',1)'); return true; });
 }
+function siteN(l) { return String(l || '').split(/\s+-\s+/)[0].trim() || 'No Location'; }
+var SITEAR = { 'Al Murabba': 'المربع', 'No Location': 'بدون موقع', 'Al-Kharj': 'الخرج', 'NEOM': 'نيوم', 'Jubail': 'الجبيل', 'Rental': 'الإيجار', 'Al Fursan': 'الفرسان', 'Sanaya': 'الصناعية', 'Derab': 'ديراب' };
+function siteT(s) { return LANG === 'ar' && SITEAR[s] ? SITEAR[s] : s; }
+function sitesAll() { var g = {}; (BOOT.procs || []).forEach(function (p) { var d = DATA[p.id]; if (!d || !d.rows) return; d.rows.forEach(function (r) { var s = siteN(r.loc); g[s] = g[s] || { s: s, n: 0, p: {} }; g[s].n++; g[s].p[p.id] = (g[s].p[p.id] || 0) + 1; }); }); return Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return b.n - a.n; }); }
+function goSite(v, s) { FV[v] = { F: { tile: 'all', loc: s, q: '' }, SEL: {}, MP: 0 }; mdClose(); show(v); }
+function siteReq(s) { goSite('miss', s); setTimeout(function () { if (VIEW === 'miss' && DATA.miss) reqDocs(); }, 60); }
+function siteBoard(s) { var g = sitesAll().filter(function (x) { return x.s === s; })[0]; if (!g) return; var ar = LANG === 'ar', h = [];
+  h.push('<div class="card' + (ar ? ' rtl' : '') + '" style="padding:16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:20px;flex:1">' + E(siteT(s)) + '</b><b style="font-size:26px">' + g.n + '</b></div><div class="sub" style="white-space:normal">' + T('Everything open at this site. Open a process to update its equipment together.', 'كل الشغل المفتوح في الموقع ده. افتح العملية وحدّث معداتها مع بعض.') + '</div><div class="lst">');
+  (BOOT.procs || []).forEach(function (p) { var n = g.p[p.id]; if (n) h.push(liH('goSite(\'' + p.id + '\',\'' + J(s) + '\')', IC[p.ic] || IC.task, T(p.en, p.ar), '', n)); });
+  h.push('</div><div class="row" style="gap:8px;flex-wrap:wrap">' + (g.p.miss ? '<button class="btn p" onclick="siteReq(\'' + J(s) + '\')">' + svg(IC.file || IC.task) + T('Request missing documents', 'اطلب المستندات الناقصة') + '</button>' : '') + '<button class="btn" onclick="mdClose();show(\'contacts\')">' + T('Site contacts', 'أرقام التواصل') + '</button><button class="btn" onclick="mdClose()">' + T('Close', 'إغلاق') + '</button></div></div>');
+  var o = document.getElementById('mdl'); o.innerHTML = '<div class="mdb">' + h.join('') + '</div>'; o.scrollTop = 0; o.classList.add('on'); document.getElementById('shade').classList.add('on'); }
 function home() {
-  var b = BOOT, first = String(b.who.name || '').split(' · ')[0].split(' ')[0], hr = new Date().getHours(), h = [], ar = LANG === 'ar';
-  var greet = hr < 12 ? T('Good morning', 'صباح الخير') : T('Good evening', 'مساء الخير');
-  h.push('<div class="' + (ar ? 'rtl' : '') + '" style="display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%;margin:0 auto">');
-  h.push('<section class="hero"><div class="hi"><div><small>' + E(new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'short' })) + '</small><b>' + E(greet + (ar ? '، ' : ', ') + first) + '</b></div><button class="hbtn" onclick="setLang()" aria-label="' + T('Switch to Arabic', 'English') + '">' + (ar ? 'EN' : 'ع') + '</button></div>' + search(T('Type a code, e.g. DT159', 'اكتب كود المعدة، مثلاً DT159'), 'goCode()') + '</section>');
+  var b = BOOT, ar = LANG === 'ar', h = [], CH = ['mc', 'mvpi', 'ist'];
+  h.push('<div class="dash' + (ar ? ' rtl' : '') + '">');
+  h.push('<header class="dtop"><div class="dtt"><h1>' + T('Equipment operations', 'عمليات المعدات') + '</h1><small>' + E(new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'short' })) + (b.priAt ? ' · ' + E(b.priAt) : '') + '</small></div>' + search(T('Search code, plate or chassis — e.g. DT159', 'ابحث بالكود أو اللوحة أو الشاسيه — مثلاً DT159'), 'goCode()') + '<button class="hbtn dl2" onclick="setLang()" aria-label="' + T('Switch to Arabic', 'English') + '">' + (ar ? 'English' : 'عربي') + '</button></header>');
+  h.push('<section class="kpis">');
+  (b.procs || []).filter(function (p) { return p.k && p.k.all; }).forEach(function (p) { var k = p.k, ci = CH.indexOf(p.id), bd = [];
+    if (k.od) bd.push('<span class="bdg r">' + k.od + T(' overdue', ' متأخر') + '</span>'); if (k.ds) bd.push('<span class="bdg o">' + k.ds + T(' due soon', ' قرب ميعاده') + '</span>');
+    var sub = ci > -1 ? T('Step ' + (ci + 1) + ' of 3 in the chain', 'الخطوة ' + (ci + 1) + ' من 3 في السلسلة') : (k.ns === k.all ? T('No status yet', 'لسه من غير حالة') : (k.ns || 0) + T(' without status', ' من غير حالة'));
+    h.push('<button class="kpi" onclick="show(\'' + p.id + '\')"><span class="kt">' + E(T(p.en, p.ar)) + '</span><b>' + E(k.all) + '</b><span class="kb">' + (bd.join('') || '<span class="kz">' + E(sub) + '</span>') + '</span></button>'); });
+  h.push('</section><section class="dgrid">');
   var G = [], by = {}; (b.pri || []).forEach(function (r) { var k = String(r[1] || '').trim(); if (!k) return; if (!by[k]) { by[k] = { what: k, rows: [], n: 0 }; G.push(by[k]); } var m0 = String(r[0] || '').match(/^\s*(\d+)\s+(vehicles|equipment|units|معدة|معدات|سيارة)/i), c = m0 ? +m0[1] : String(r[0] || '').split(/\s*[·,،]\s*/).filter(String).length; by[k].n += c || 1; by[k].rows.push(r); });
-  var bars = ['#A32A22', '#8A5A00', '#8A5A00', '#2F5496', '#2F5496', '#4A525E'];
-  h.push('<div class="sec"><h2>' + T('Do today', 'المطلوب النهاردة') + '</h2><span dir="ltr">' + (b.priAt ? E(b.priAt) : '') + '</span></div>');
-  if (!G.length) h.push('<div class="card empty">' + T('Nothing for today', 'مفيش شغل مطلوب النهاردة') + '</div>');
-  G.slice(0, 8).forEach(function (g, i) { var r0 = g.rows[0];
-    h.push('<div class="job" id="job' + i + '"><button class="jh" onclick="document.getElementById(\'job' + i + '\').classList.toggle(\'op\')"><span class="jb" style="background:' + bars[Math.min(i, 5)] + '"></span><span class="jt"><b>' + E(g.what) + '</b><small>' + E(r0[2] || '') + '</small></span><span class="jn">' + g.n + '</span>' + svg('M9 6l6 6-6 6', '#7A8CAA') + '</button><div class="jx">');
+  var bars = ['#A32A22', '#A32A22', '#8A5A00', '#8A5A00', '#2F5496', '#2F5496', '#2F5496', '#6A3CB0'];
+  h.push('<div class="card dwork"><div class="dh"><div><b>' + T("Today's work", 'المطلوب النهاردة') + '</b><small>' + T('Most urgent first · open a row to see the equipment', 'الأهم الأول · افتح السطر عشان تشوف المعدات') + '</small></div></div>');
+  if (!G.length) h.push('<div class="empty" style="padding:24px">' + T('Nothing for today', 'مفيش شغل مطلوب النهاردة') + '</div>');
+  h.push('<div class="wl">');
+  G.forEach(function (g, i) { var r0 = g.rows[0];
+    h.push('<div class="job" id="job' + i + '"><button class="jh" onclick="document.getElementById(\'job' + i + '\').classList.toggle(\'op\')"><span class="jb" style="background:' + bars[Math.min(i, 7)] + '"></span><span class="jt"><b>' + E(g.what) + '</b><small>' + E(r0[2] || '') + '</small></span><span class="jn">' + g.n + '</span>' + svg(ar ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6', '#7A8CAA') + '</button><div class="jx">');
     g.rows.forEach(function (r) { h.push('<div>' + codesH(r[0]) + (r[3] ? '<div class="sub" style="white-space:normal;margin-top:2px">' + E(r[3]) + '</div>' : '') + '</div>'); });
     h.push('</div></div>'); });
-  h.push('<div class="sec"><h2>' + T('All processes', 'كل العمليات') + '</h2><a href="#" onclick="show(\'tasks\');return false" style="font-size:13px;color:#2F5496">' + T('See all', 'عرض الكل') + '</a></div><div class="grid2">');
-  b.procs.forEach(function (p) { h.push('<button class="gi" onclick="show(\'' + p.id + '\')"><span>' + E(T(p.en, p.ar)) + '</span><b>' + E(p.k && p.k.all) + '</b></button>'); });
-  h.push('</div></div>');
+  h.push('</div></div><div class="dside">');
+  var S = sitesAll(), mx = S.length ? S[0].n : 1;
+  h.push('<div class="card dbox"><div class="dh"><div><b>' + T('Open work by site', 'الشغل المفتوح حسب الموقع') + '</b><small>' + T('Open a site to see and request everything it needs', 'افتح الموقع تشوف كل المطلوب منه وتطلبه') + '</small></div></div>');
+  S.forEach(function (x) { h.push('<button class="srow" onclick="siteBoard(\'' + J(x.s) + '\')"><span class="sn">' + E(siteT(x.s)) + '</span><span class="sb"><span style="width:' + Math.max(3, Math.round(x.n / mx * 100)) + '%"></span></span><b>' + x.n + '</b></button>'); });
+  h.push('</div><div class="card dbox"><div class="dh"><div><b>' + T('Needs your attention', 'محتاج قرارك') + '</b></div></div>');
+  if (b.who && b.who.own) h.push('<button class="srow" onclick="show(\'cat\')"><span class="sn wide">' + T('Government tasks to approve', 'مهام حكومية مستنية موافقتك') + '</span><b>' + T('Open', 'افتح') + '</b></button>');
+  if (b.dq && +b.dq[0]) h.push('<button class="srow" onclick="show(\'rep:dq\')"><span class="sn wide">' + T('Data to fix in MASTER', 'بيانات لازم تتصلح في الماستر') + '</span><b style="color:#A32A22">' + E(b.dq[0]) + '</b></button>');
+  if (b.dq && +b.dq[2]) h.push('<button class="srow" onclick="show(\'rep:dq\')"><span class="sn wide">' + T('Data to review', 'بيانات للمراجعة') + '</span><b>' + E(b.dq[2]) + '</b></button>');
+  h.push('<button class="srow" onclick="show(\'erp\')"><span class="sn wide">' + T('ERP data and files — export', 'داتا وملفات الـ ERP — تصدير') + '</span><b>' + svg(ar ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6', '#7A8CAA') + '</b></button>');
+  if (b.master) h.push('<div class="sub" style="padding:10px 18px 12px">' + E(b.master) + T(' equipment in MASTER', ' معدة في الماستر') + '</div>');
+  h.push('</div></div></section></div>');
   document.getElementById('main').innerHTML = h.join('');
 }
 function hubHead(en, ar) { return '<div class="sec" style="margin:4px 0 2px"><h2 style="font-size:20px">' + E(T(en, ar)) + '</h2><button class="hbtn" style="color:#1F3864;border-color:#C8D1E0" onclick="setLang()">' + (LANG === 'ar' ? 'EN' : 'ع') + '</button></div>'; }
@@ -274,16 +314,16 @@ function myRender() { var h = [], q = F.q.toLowerCase();
     h.push('<div class="card" style="margin-top:14px"><div class="ct">' + E(p.en) + ' <span>· ' + E(p.ar) + ' · ' + rows.length + '</span> <button class="btn" style="height:30px;float:right" onclick="show(\'' + p.id + '\')">Full list · القايمة كاملة</button></div>' + (rows.length ? '<div class="tw"><table><thead><tr><th>Code</th><th>Location</th><th>Site contact</th>' + (d.stageH ? '<th>' + E(d.stageH) + '</th>' : '') + '<th>Due</th><th>Status</th><th></th></tr></thead><tbody>' + rows.slice(0, 60).map(function (r) { return '<tr><td><button class="code" onclick="openCard(\'' + J(r.code) + '\')">' + E(r.code) + '</button></td><td>' + E(r.loc) + '</td><td>' + E(r.site) + '</td>' + (d.stageH ? '<td>' + E(r.stage) + '</td>' : '') + '<td><span class="chip ' + dueCls(r.due) + '">' + E(r.due || '—') + '</span></td><td>' + stSel(d, r) + '</td><td><button class="btn p" style="height:32px" onclick="openCard(\'' + J(r.code) + '\')">Open</button></td></tr>'; }).join('') + '</tbody></table></div>' + (rows.length > 60 ? '<div class="pg">Showing 60 of ' + rows.length + ' — open the full list · اعرض القايمة كاملة</div>' : '') : '<div class="empty">Nothing here ✓ · مفيش حاجة</div>') + '</div>'); });
   document.getElementById('mt').innerHTML = h.join('');
 }
-function fit(r, q) { if (F.only && !SEL[r.key]) return false; if (F.tile === 'od' && !/^🔴/.test(r.due)) return false; if (F.tile === 'ds' && !/^🟠/.test(r.due)) return false; if (F.tile === 'nd' && !/^⚪/.test(r.due)) return false; if (F.tile === 'ns' && String(r.st).trim()) return false; if (F.tile === 'dn' && r.st !== 'Done') return false; if (F.loc && r.loc !== F.loc) return false;
+function fit(r, q) { if (F.only && !SEL[r.key]) return false; if (F.tile === 'od' && !/^🔴/.test(r.due)) return false; if (F.tile === 'ds' && !/^🟠/.test(r.due)) return false; if (F.tile === 'nd' && !/^⚪/.test(r.due)) return false; if (F.tile === 'ns' && String(r.st).trim()) return false; if (F.tile === 'dn' && r.st !== 'Done') return false; if (F.loc && siteN(r.loc) !== F.loc) return false;
   return !q || [r.code, r.plate, r.desc, r.loc, r.site, r.stage, r.note].join(' ').toLowerCase().indexOf(q) > -1; }
-function tileH(id, t, ar, bg, fg) { return '<button class="tile' + (F.tile === id ? ' sel' : '') + '" style="background:' + bg + ';color:' + fg + '" onclick="F.tile=\'' + id + '\';(VIEW===\'home\'?myRender:proc)();markTiles(\'' + id + '\')">' + E(t) + '<small>' + E(ar) + '</small></button>'; }
+function tileH(id, t, ar, bg, fg) { var p = String(t).split(/:\s*/), n = p[1] != null ? p[1] : '', c = id === 'all' ? '#1F3864' : fg, z = !+n && id !== 'all'; return '<button class="tile' + (F.tile === id ? ' sel' : '') + '" onclick="F.tile=\'' + id + '\';(VIEW===\'home\'?myRender:proc)();markTiles(\'' + id + '\')"><span class="tl"><i style="background:' + c + '"></i>' + E(LANG === 'ar' ? ar : p[0]) + '</span><b style="color:' + (z ? '#8A93A6' : (id === 'all' ? '#12203A' : c)) + '">' + E(n) + '</b></button>'; }
 function markTiles(id) { var ts = document.querySelectorAll('.tile'); for (var i = 0; i < ts.length; i++) ts[i].classList.toggle('sel', (ts[i].getAttribute('onclick') || '').indexOf("'" + id + "'") > -1); }
 function stSel(d, r) { if (!d.edit) return E(r.st || '—'); return '<select aria-label="Status" onchange="setSt(\'' + d.id + '\',\'' + J(r.key) + '\',this)"><option value=""' + (r.st ? ' disabled' : '') + '>No status · من غير حالة</option>' + d.statuses.map(function (s) { return '<option' + (r.st === s ? ' selected' : '') + (s === 'Done' && !d.canDone ? ' disabled' : '') + '>' + E(s) + '</option>'; }).join('') + '</select>'; }
 function setSt(id, key, el) { var st = el.value; if (!st) return; var d = DATA[id], old = ''; if (d) d.rows.forEach(function (r) { if (r.key === key) { old = r.st; r.st = st; } }); if (CARD) CARD.tasks.forEach(function (t) { if (t.id === id && t.key === key) t.st = st; }); toast('Saving… · جاري الحفظ');
   call('appSave', [{ id: id, key: key, act: 'status', st: st }, AUTH()], function () { toast('✔ Saved · اتحفظ'); boot(true); }, function () { if (d) d.rows.forEach(function (r) { if (r.key === key) r.st = old; }); if (CARD) CARD.tasks.forEach(function (t) { if (t.id === id && t.key === key) t.st = old; }); el.value = old; }); }
 function addNote(id, key) { var t = prompt('Note · ملاحظة'); if (!t || !t.trim()) return; call('appSave', [{ id: id, key: key, act: 'note', note: t }, AUTH()], function () { toast('Note saved · الملاحظة اتحفظت'); patchNote(id, [key], t); if (OPEN) loadCard(OPEN, true); else if (DATA[VIEW]) proc(); boot(true); }); }
 function proc() { var d = DATA[VIEW]; if (!d) return; var rows = d.rows.filter(function (r) { return fit(r, F.q.toLowerCase()); }), t0 = F.tile; SHOWN = rows; F.tile = 'all'; var base = d.rows.filter(function (r) { return fit(r, F.q.toLowerCase()); }); F.tile = t0; var k = { all: base.length, od: 0, ds: 0, nd: 0, ns: 0, dn: 0 }; base.forEach(function (r) { if (/^🔴/.test(r.due)) k.od++; else if (/^🟠/.test(r.due)) k.ds++; else if (/^⚪/.test(r.due)) k.nd++; if (!String(r.st).trim()) k.ns++; if (r.st === 'Done') k.dn++; });
-  var locs = []; d.rows.forEach(function (r) { if (r.loc && locs.indexOf(r.loc) < 0) locs.push(r.loc); }); locs.sort();
+  var locs = []; d.rows.forEach(function (r) { var l = siteN(r.loc); if (locs.indexOf(l) < 0) locs.push(l); }); locs.sort();
   var h = [head(d.en, d.ar + ' · ' + d.rows.length + ' equipment', '<button class="btn" onclick="GOPEN=!GOPEN;proc()">' + svg(IC.shield) + (GOPEN ? 'Hide steps · اخفي الخطوات' : 'How to do it · الخطوات') + '</button>')];
   if (GOPEN) h.push(guideCard(VIEW));
   h.push('<div class="tiles">' + tileH('all', 'Total: ' + k.all, 'الإجمالي', '#2B2B2B', '#fff') + tileH('od', 'Overdue: ' + k.od, 'متأخر', '#FFCDD2', '#8E1F1F') + tileH('ds', 'Due soon: ' + k.ds, 'قرب ميعاده', '#FFE0B2', '#8A4A00') + tileH('nd', 'No date: ' + k.nd, 'من غير تاريخ', '#E3E8EE', '#37474F') + tileH('ns', 'No status: ' + k.ns, 'من غير حالة', '#FFF5D6', '#6B4A10') + tileH('dn', 'Done: ' + k.dn, 'خلصت', '#D3ECD5', '#1E5E25') + '</div>');
